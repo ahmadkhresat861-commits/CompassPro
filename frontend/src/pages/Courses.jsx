@@ -79,7 +79,7 @@ const Courses = () => {
     cardBorder: darkMode ? '#2e3250' : '#f0f0f0',
     heading: darkMode ? '#ffffff' : '#003366',
     text: darkMode ? '#c8d0e0' : '#4A5D78',
-    subtext: darkMode ? '#7a8499' : '#888888',
+    subtext: darkMode ? '#9aa5bd' : '#5b6b82',
     input: darkMode ? '#1a1a2e' : '#ffffff',
     inputBorder: darkMode ? '#3a4060' : '#dddddd',
     inputColor: darkMode ? '#e0e6f0' : '#333333',
@@ -2971,6 +2971,7 @@ lesson.id ===
                 />
 
                 <h3
+                  dir="auto"
                   style={{
                     color:
                       dm.heading,
@@ -2982,6 +2983,7 @@ lesson.id ===
                 </h3>
 
                 <p
+                  dir="auto"
                   style={{
                     color:
                       dm.text,
@@ -2993,9 +2995,10 @@ lesson.id ===
 
                 {course.instructor && (
                   <p
+                    dir="auto"
                     style={{
                       color: dm.subtext,
-                      fontSize: '0.8rem',
+                      fontSize: '0.9rem',
                       marginTop: '-8px',
                     }}
                   >

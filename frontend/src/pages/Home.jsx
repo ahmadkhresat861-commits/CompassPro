@@ -117,7 +117,7 @@ const Home = () => {
     >
       <CourseCover src={course.image_url} category={course.category} alt={course.title} height={170} />
       <div className="cp-course-body">
-        <h3>{course.title}</h3>
+        <h3 dir="auto">{course.title}</h3>
         <div className="cp-course-meta">
           <span>{course.rating ? `★ ${course.rating}` : ''}</span>
           <strong>{Number(course.price) > 0 ? `$${Number(course.price).toFixed(2)}` : t.free}</strong>
