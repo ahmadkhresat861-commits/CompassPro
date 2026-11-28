@@ -144,8 +144,9 @@ const Contact = () => {
             alt="CompassPro"
             style={{
               width: '90px',
-              height: 'auto',
-              filter: 'drop-shadow(0 0 15px rgba(240,165,0,0.4))',
+              height: '90px',
+              borderRadius: '22px',
+              boxShadow: '0 8px 26px rgba(0,0,0,0.28)',
             }}
           />
         </div>

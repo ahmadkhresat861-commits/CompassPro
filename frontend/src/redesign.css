@@ -478,9 +478,9 @@ nav div a i { display: none; }
   gap: 22px;
 }
 .cp-hero-logo {
-  width: 84px;
-  height: 84px;
-  border-radius: 22px;
+  width: 128px;
+  height: 128px;
+  border-radius: 30px;
   object-fit: cover;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
