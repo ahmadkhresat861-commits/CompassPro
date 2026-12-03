@@ -271,8 +271,7 @@ const Navbar = () => {
           style={{
             height: '60px',
             width: '60px',
-            borderRadius: '14px',
-            objectFit: 'cover',
+            objectFit: 'contain',
           }}
         />
       </h2>

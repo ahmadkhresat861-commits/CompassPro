@@ -339,7 +339,7 @@ nav div a i { display: none; }
 }
 
 .cp-auth-brand { display: flex; align-items: center; gap: 12px; }
-.cp-auth-brand img { width: 46px; height: 46px; border-radius: 12px; object-fit: cover; }
+.cp-auth-brand img { width: 46px; height: 46px; object-fit: contain; }
 .cp-auth-brand span { font-weight: 800; font-size: 21px; color: var(--cp-navy); }
 [data-theme='dark'] .cp-auth-brand span { color: #ffffff; }
 
@@ -478,11 +478,10 @@ nav div a i { display: none; }
   gap: 22px;
 }
 .cp-hero-logo {
-  width: 128px;
-  height: 128px;
-  border-radius: 30px;
-  object-fit: cover;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.45));
 }
 .cp-hero h1 {
   font-size: clamp(2rem, 7vw, 3.75rem);

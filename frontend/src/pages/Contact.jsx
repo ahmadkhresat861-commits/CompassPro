@@ -145,8 +145,8 @@ const Contact = () => {
             style={{
               width: '90px',
               height: '90px',
-              borderRadius: '22px',
-              boxShadow: '0 8px 26px rgba(0,0,0,0.28)',
+              objectFit: 'contain',
+              filter: 'drop-shadow(0 6px 16px rgba(0,0,0,0.35))',
             }}
           />
         </div>
