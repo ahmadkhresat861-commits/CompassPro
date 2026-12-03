@@ -32,11 +32,11 @@ const Certificate = ({ name, course, instructor, issuedOn, code, origin }) => {
         {['tl', 'tr', 'bl', 'br'].map(corner)}
 
         {/* faint compass watermark */}
-        <img src="/logo.png" alt="" aria-hidden="true" style={{ position: 'absolute', left: '50%', top: '52%', width: '46cqw', transform: 'translate(-50%,-50%)', opacity: 0.03, filter: 'grayscale(1)' }} />
+        <img src="/logo-v2.png" alt="" aria-hidden="true" style={{ position: 'absolute', left: '50%', top: '52%', width: '46cqw', transform: 'translate(-50%,-50%)', opacity: 0.03, filter: 'grayscale(1)' }} />
 
         <div style={{ position: 'absolute', inset: '3cqw 6cqw', display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
           {/* header */}
-          <img src="/logo.png" alt="CompassPro" style={{ width: '8.5cqw', height: '8.5cqw', borderRadius: '1.6cqw', marginTop: '0.6cqw' }} />
+          <img src="/logo-v2.png" alt="CompassPro" style={{ width: '8.5cqw', height: '8.5cqw', borderRadius: '1.6cqw', marginTop: '0.6cqw' }} />
           <div style={{ fontSize: '1.45cqw', letterSpacing: '0.55cqw', color: NAVY, fontWeight: 700, marginTop: '0.6cqw' }}>COMPASSPRO ACADEMY</div>
 
           <div style={{ fontSize: '4.3cqw', fontWeight: 700, color: NAVY, letterSpacing: '0.25cqw', marginTop: '1.2cqw', lineHeight: 1.1 }}>

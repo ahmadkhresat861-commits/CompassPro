@@ -265,7 +265,7 @@ const Navbar = () => {
         }}
       >
         <img
-          src="/logo-160.webp" width="60" height="60"
+          src="/logo-v2-160.webp" width="60" height="60"
           alt="CompassPro"
           className="cp-logo-hover"
           style={{

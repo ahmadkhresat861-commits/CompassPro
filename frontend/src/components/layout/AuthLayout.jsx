@@ -49,7 +49,7 @@ const AuthLayout = ({ mode, hero, children }) => {
 
         <div className="cp-auth-card">
           <div className="cp-auth-brand">
-            <img src="/logo-160.webp" alt="CompassPro" />
+            <img src="/logo-v2-160.webp" alt="CompassPro" />
             <span>CompassPro</span>
           </div>
 
