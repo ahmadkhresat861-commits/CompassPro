@@ -39,7 +39,6 @@ const CONTENT = {
             'Supabase provides our database, authentication and file storage.',
             'Vercel hosts the website.',
             'When you choose a password, your browser checks it against the HaveIBeenPwned breach database. Only the first five characters of a one-way hash leave your device, never the password itself.',
-            'If you use the AI assistant, the text you type is sent to our backend and to an AI provider to produce an answer. Do not enter sensitive personal information in it.',
           ],
         },
         {
@@ -109,7 +108,6 @@ const CONTENT = {
             'يوفّر Supabase قاعدة البيانات والمصادقة وتخزين الملفات.',
             'تستضيف Vercel الموقع.',
             'عند اختيار كلمة مرور، يفحصها متصفحك مقابل قاعدة بيانات التسريبات HaveIBeenPwned. يغادر جهازك أول خمسة أحرف فقط من بصمة أحادية الاتجاه، وليس كلمة المرور نفسها.',
-            'إذا استخدمت المساعد الذكي، يُرسل النص الذي تكتبه إلى خادمنا ومزوّد ذكاء اصطناعي لإنتاج الإجابة. لا تدخل فيه معلومات شخصية حساسة.',
           ],
         },
         {
