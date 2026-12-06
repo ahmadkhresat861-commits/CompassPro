@@ -3,6 +3,7 @@ import { supabase } from '../supabase';
 import { useLang } from '../context/LanguageContext';
 
 import { useSEO } from '../hooks/useSEO';
+import { safeUrl } from '../utils/safeUrl';
 const Sessions = () => {
   useSEO({ title: 'Live sessions', description: 'Join live sessions with expert instructors.', path: '/sessions' });
   const { darkMode } = useLang();
@@ -347,7 +348,7 @@ const Sessions = () => {
 
                 {/* Zoom Button */}
                 <a
-                  href={String(session.zoom_link || '').replace(/^[:\s]+/, '')}
+                  href={safeUrl(session.zoom_link)}
                   target="_blank"
                   rel="noreferrer"
                   style={{

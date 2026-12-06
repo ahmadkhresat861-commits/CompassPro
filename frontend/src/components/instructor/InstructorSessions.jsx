@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
+import { safeUrl } from '../../utils/safeUrl';
 import { supabase } from '../../supabase';
 
 const NAVY = '#003366';
@@ -128,7 +129,7 @@ const InstructorSessions = ({ courses, instructorName }) => {
           </div>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          {s.zoom_link && <a href={s.zoom_link} target="_blank" rel="noopener noreferrer" style={{ ...btn(true), textDecoration: 'none', display: 'inline-block' }}>{isPast ? 'Open link' : 'Start / open meeting'}</a>}
+          {safeUrl(s.zoom_link) && <a href={safeUrl(s.zoom_link)} target="_blank" rel="noopener noreferrer" style={{ ...btn(true), textDecoration: 'none', display: 'inline-block' }}>{isPast ? 'Open link' : 'Start / open meeting'}</a>}
           <button type="button" style={btn(false)} onClick={() => edit(s)}>Edit</button>
           <button type="button" style={{ ...btn(false), color: '#b3261e' }} onClick={() => remove(s)}>Delete</button>
         </div>

@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { supabase } from '../../supabase';
 import { useLang } from '../../context/LanguageContext';
+import { safeUrl } from '../../utils/safeUrl';
 
 const TXT = {
   en: { title: 'Live sessions', none: 'No live sessions scheduled yet.', join: 'Join live session', liveNow: 'Live now', startsIn: 'Starts in', past: 'Past sessions', recording: 'Watch recording', min: 'min', soon: 'Starting soon',
@@ -60,7 +61,7 @@ const CourseSessions = ({ courseId, dm }) => {
             </div>
             {s.description && <p style={{ whiteSpace: 'pre-line', lineHeight: 1.7, margin: '8px 0' }}>{s.description}</p>}
             {s.zoom_link && (
-              <a href={s.zoom_link} target="_blank" rel="noopener noreferrer"
+              <a href={safeUrl(s.zoom_link)} target="_blank" rel="noopener noreferrer"
                 style={{ display: 'inline-block', marginTop: 6, background: live || soon ? '#F0A500' : 'transparent', color: '#003366', border: live || soon ? 'none' : '1px solid #CBD7E8', borderRadius: 999, padding: '9px 22px', fontWeight: 800, textDecoration: 'none' }}>
                 <i className="fas fa-video" /> {x.join}
               </a>
@@ -75,7 +76,7 @@ const CourseSessions = ({ courseId, dm }) => {
             <div key={s.id} style={{ display: 'flex', gap: 10, justifyContent: 'space-between', flexWrap: 'wrap', alignItems: 'center', padding: '10px 0', borderTop: '1px solid rgba(0,51,102,0.10)' }}>
               <div><strong>{s.title}</strong><div style={{ fontSize: 13, color: dm.subtext }}>{when(s)}</div></div>
               {s.recording_url && (
-                <a href={s.recording_url} target="_blank" rel="noopener noreferrer" style={{ color: dm.heading, fontWeight: 700 }}><i className="fas fa-play-circle" /> {x.recording}</a>
+                <a href={safeUrl(s.recording_url)} target="_blank" rel="noopener noreferrer" style={{ color: dm.heading, fontWeight: 700 }}><i className="fas fa-play-circle" /> {x.recording}</a>
               )}
             </div>
           ))}
