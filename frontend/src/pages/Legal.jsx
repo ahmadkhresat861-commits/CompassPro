@@ -43,6 +43,15 @@ const CONTENT = {
           ],
         },
         {
+          h: 'Cookies and local storage',
+          p: [
+            'We do not use advertising, analytics or tracking cookies, and we do not share your browsing activity with advertisers.',
+            'To work, the site stores a small amount of data in your browser (local storage): your sign-in session, your language and light/dark preference, which notifications you have read, and a counter that limits repeated failed sign-in attempts.',
+            'This data stays on your device and is needed for the site to function. You can clear it at any time from your browser settings, but you will be signed out and your preferences will reset.',
+            'If we add analytics or similar tools in the future, we will update this page and ask for your consent where the law requires it.',
+          ],
+        },
+        {
           h: 'What others can see',
           p: [
             'Administrators can see user accounts, profiles, enrolments and the messages you send us, to operate and support the platform.',
@@ -101,6 +110,15 @@ const CONTENT = {
             'تستضيف Vercel الموقع.',
             'عند اختيار كلمة مرور، يفحصها متصفحك مقابل قاعدة بيانات التسريبات HaveIBeenPwned. يغادر جهازك أول خمسة أحرف فقط من بصمة أحادية الاتجاه، وليس كلمة المرور نفسها.',
             'إذا استخدمت المساعد الذكي، يُرسل النص الذي تكتبه إلى خادمنا ومزوّد ذكاء اصطناعي لإنتاج الإجابة. لا تدخل فيه معلومات شخصية حساسة.',
+          ],
+        },
+        {
+          h: 'ملفات تعريف الارتباط والتخزين المحلي',
+          p: [
+            'لا نستخدم ملفات تعريف ارتباط إعلانية أو تحليلية أو تتبّعية، ولا نشارك نشاط تصفحك مع المعلنين.',
+            'لكي يعمل الموقع، يحفظ كمية صغيرة من البيانات في متصفحك (التخزين المحلي): جلسة تسجيل الدخول، وتفضيل اللغة والوضع الفاتح/الداكن، والإشعارات التي قرأتها، وعدّاداً يحدّ من محاولات تسجيل الدخول الفاشلة المتكررة.',
+            'تبقى هذه البيانات على جهازك وهي لازمة لعمل الموقع. يمكنك مسحها في أي وقت من إعدادات المتصفح، لكن سيتم تسجيل خروجك وستعود تفضيلاتك إلى الوضع الافتراضي.',
+            'إذا أضفنا أدوات تحليل أو ما يشبهها مستقبلاً، فسنحدّث هذه الصفحة ونطلب موافقتك حيث يشترط القانون ذلك.',
           ],
         },
         {
