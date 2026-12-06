@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { supabase } from '../../supabase';
 import { useLang } from '../../context/LanguageContext';
 import Avatar from '../common/Avatar';
-import DualOrbitLoader from '../common/DualOrbitLoader';
+import NotificationBell from './NotificationBell';
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -151,7 +151,7 @@ const Navbar = () => {
           setNotifications(data);
         }
       } catch (err) {
-        setError('تعذّر تحميل الإشعارات');
+        setError(true);
         console.error(err);
       } finally {
         setLoading(false);
@@ -216,17 +216,11 @@ const Navbar = () => {
   }, [showNotif]);
 
   // ── فتح / إغلاق قائمة الإشعارات ────────────────────────────────
-  const handleNotif = () => {
-    const next = !showNotif;
-
-    setShowNotif(next);
-
-  };
+  const handleNotif = () => setShowNotif((v) => !v);
+  const closeNotif = useCallback(() => setShowNotif(false), []);
 
   // ── تعليم الكل كمقروء ───────────────────────────────────────────
-  const markAllRead = (e) => {
-    e.stopPropagation();
-
+  const markAllRead = () => {
     const now = new Date().toISOString();
     setLastRead(now);
     try { localStorage.setItem('notif_last_read', now); } catch { /* ignore */ }
@@ -240,16 +234,6 @@ const Navbar = () => {
     try { localStorage.setItem('notif_read_ids', JSON.stringify(next)); } catch { /* ignore */ }
   };
 
-  // ── تنسيق التاريخ ────────────────────────────────────────────────
-  const formatDate = (dateStr) =>
-    new Date(dateStr).toLocaleDateString(
-      lang === 'ar' ? 'ar-SA' : 'en-US',
-      {
-        year: 'numeric',
-        month: 'short',
-        day: 'numeric',
-      }
-    );
 
   // ── الواجهة ──────────────────────────────────────────────────────
   return (
@@ -472,317 +456,20 @@ const Navbar = () => {
 
         {/* جرس الإشعارات (للمسجلين دخول فقط) */}
         {user && (
-        <div
-          ref={notifRef}
-          style={{
-            position: 'relative',
-            marginLeft: '5px',
-          }}
-        >
-
-          {/* أيقونة الجرس */}
-          <div
-            onClick={handleNotif}
-            style={{
-              cursor: 'pointer',
-              width: '40px',
-              height: '40px',
-              borderRadius: '50%',
-              background:
-                'var(--cp-chip)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              position: 'relative',
-            }}
-          >
-            <i
-              className="fas fa-bell"
-              style={{
-                fontSize: '1.1rem',
-                color: 'var(--cp-nav-fg)',
-              }}
-            ></i>
-
-            {unread > 0 && (
-              <span
-                style={{
-                  position: 'absolute',
-                  top: '-2px',
-                  right: '-2px',
-                  background: '#ff4444',
-                  color: 'var(--cp-nav-fg)',
-                  borderRadius: '50%',
-                  width: '18px',
-                  height: '18px',
-                  fontSize: '0.7rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  fontWeight: '700',
-                }}
-              >
-                {unread > 9 ? '9+' : unread}
-              </span>
-            )}
-          </div>
-
-          {/* قائمة الإشعارات */}
-          {showNotif && (
-            <div
-              style={{
-                position: 'absolute',
-                top: '50px',
-                right: '0',
-                background: darkMode
-                  ? '#1e1e2e'
-                  : 'white',
-                borderRadius: '12px',
-                boxShadow:
-                  '0 10px 40px rgba(0,0,0,0.2)',
-                width: '320px',
-                zIndex: 1000,
-                overflow: 'hidden',
-              }}
-            >
-
-              {/* رأس القائمة */}
-              <div
-                style={{
-                  padding: '15px 20px',
-                  background: '#003366',
-                  color: 'white',
-                  display: 'flex',
-                  justifyContent:
-                    'space-between',
-                  alignItems: 'center',
-                }}
-              >
-                <h3
-                  style={{
-                    margin: 0,
-                    fontSize: '1rem',
-                  }}
-                >
-                  <i className="fas fa-bell"></i>{' '}
-                  {lang === 'ar'
-                    ? 'الإشعارات'
-                    : 'Notifications'}
-                </h3>
-
-                {unread > 0 && (
-                  <span
-                    onClick={markAllRead}
-                    style={{
-                      fontSize: '0.8rem',
-                      color: '#f0a500',
-                      cursor: 'pointer',
-                      fontWeight: '600',
-                    }}
-                  >
-                    {lang === 'ar'
-                      ? 'تعليم الكل كمقروء ✓'
-                      : 'Mark all read ✓'}
-                  </span>
-                )}
-              </div>
-
-              {/* حالة التحميل */}
-              {loading && (
-                <div
-                  style={{
-                    padding: '30px',
-                    textAlign: 'center',
-                    color: '#888',
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '10px' }}><DualOrbitLoader size={28} /></div>
-
-                  {lang === 'ar'
-                    ? 'جاري التحميل...'
-                    : 'Loading...'}
-                </div>
-              )}
-
-              {/* حالة الخطأ */}
-              {!loading && error && (
-                <div
-                  style={{
-                    padding: '30px',
-                    textAlign: 'center',
-                    color: '#ff4444',
-                  }}
-                >
-                  <i
-                    className="fas fa-exclamation-circle"
-                    style={{
-                      fontSize: '1.5rem',
-                      marginBottom: '10px',
-                      display: 'block',
-                    }}
-                  ></i>
-
-                  {error}
-                </div>
-              )}
-
-              {/* لا توجد إشعارات */}
-              {!loading &&
-                !error &&
-                notifications.length === 0 && (
-                  <div
-                    style={{
-                      padding: '30px',
-                      textAlign: 'center',
-                      color: '#888',
-                    }}
-                  >
-                    <i
-                      className="fas fa-bell-slash"
-                      style={{
-                        fontSize: '2rem',
-                        marginBottom: '10px',
-                        display: 'block',
-                      }}
-                    ></i>
-
-                    {lang === 'ar'
-                      ? 'لا توجد إشعارات'
-                      : 'No notifications yet'}
-                  </div>
-                )}
-
-              {/* قائمة الإشعارات */}
-              {!loading &&
-                !error &&
-                notifications.map((notif) => (
-                  <div
-                    key={notif.id}
-                    onClick={() => markOneRead(notif.id)}
-                    style={{
-                      background: isRead(notif)
-                        ? 'transparent'
-                        : darkMode
-                        ? 'rgba(30,144,255,0.12)'
-                        : 'rgba(30,144,255,0.07)',
-                      padding: '15px 20px',
-                      borderBottom: `1px solid ${
-                        darkMode
-                          ? '#2e2e3e'
-                          : '#f0f0f0'
-                      }`,
-                      cursor: 'pointer',
-                      transition:
-                        'background 0.15s',
-                    }}
-                    onMouseOver={(e) =>
-                      (e.currentTarget.style.background =
-                        darkMode
-                          ? '#2a2a3a'
-                          : '#f9f9f9')
-                    }
-                    onMouseOut={(e) =>
-                      (e.currentTarget.style.background = isRead(notif)
-                        ? 'transparent'
-                        : darkMode
-                        ? 'rgba(30,144,255,0.12)'
-                        : 'rgba(30,144,255,0.07)')
-                    }
-                  >
-                    <div
-                      style={{
-                        display: 'flex',
-                        gap: '12px',
-                        alignItems:
-                          'flex-start',
-                      }}
-                    >
-
-                      <div
-                        style={{
-                          width: '35px',
-                          height: '35px',
-                          borderRadius: '50%',
-                          background: '#003366',
-                          display: 'flex',
-                          alignItems:
-                            'center',
-                          justifyContent:
-                            'center',
-                          flexShrink: 0,
-                        }}
-                      >
-                        <i
-                          className="fas fa-bell"
-                          style={{
-                            color: '#f0a500',
-                            fontSize:
-                              '0.9rem',
-                          }}
-                        ></i>
-                      </div>
-
-                      <div>
-                        <p
-                          style={{
-                            margin: 0,
-                            fontSize: '0.9rem',
-                            color: darkMode
-                              ? '#eee'
-                              : '#333',
-                            fontWeight: '600',
-                          }}
-                        >
-                          {!isRead(notif) && (
-                            <span
-                              style={{
-                                display: 'inline-block',
-                                width: '8px',
-                                height: '8px',
-                                borderRadius: '50%',
-                                background: '#1e90ff',
-                                marginInlineEnd: '6px',
-                              }}
-                            />
-                          )}
-                          {notif.title}
-                        </p>
-
-                        <p
-                          style={{
-                            margin:
-                              '4px 0 0',
-                            fontSize:
-                              '0.85rem',
-                            color: darkMode
-                              ? '#aaa'
-                              : '#555',
-                          }}
-                        >
-                          {notif.message}
-                        </p>
-
-                        <p
-                          style={{
-                            margin:
-                              '4px 0 0',
-                            fontSize:
-                              '0.75rem',
-                            color: '#888',
-                          }}
-                        >
-                          {formatDate(
-                            notif.created_at
-                          )}
-                        </p>
-                      </div>
-
-                    </div>
-                  </div>
-                ))}
-            </div>
-          )}
-        </div>
+          <NotificationBell
+            rootRef={notifRef}
+            lang={lang}
+            open={showNotif}
+            onToggle={handleNotif}
+            onClose={closeNotif}
+            notifications={notifications}
+            unread={unread}
+            isRead={isRead}
+            loading={loading}
+            error={error}
+            onMarkAll={markAllRead}
+            onMarkOne={markOneRead}
+          />
         )}
       </div>
     </nav>
