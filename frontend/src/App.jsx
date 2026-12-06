@@ -25,6 +25,7 @@ import ProtectedRoute from './components/guards/ProtectedRoute'
 import AdminRoute from './components/guards/AdminRoute'
 import InstructorRoute from './components/guards/InstructorRoute'
 import WhatsAppButton from './components/common/WhatsAppButton'
+import CookieNotice from './components/common/CookieNotice'
 
 import { LanguageProvider } from './context/LanguageContext'
 
@@ -228,6 +229,7 @@ function App() {
         </Suspense>
 
         <WhatsAppButton />
+        <CookieNotice />
 
       </BrowserRouter>
     </LanguageProvider>
