@@ -185,10 +185,6 @@ const CONTENT = {
           ],
         },
         {
-          h: 'AI assistant',
-          p: ['The AI assistant can make mistakes. Treat its answers as guidance, not as professional advice.'],
-        },
-        {
           h: 'Availability and liability',
           p: [
             'The platform is provided “as is”. We try to keep it available and accurate but do not guarantee uninterrupted or error-free service.',
@@ -239,10 +235,6 @@ const CONTENT = {
             'تحتفظ بملكية ما تنشره (مثل التقييمات والرسائل)، وتسمح لنا بعرضه وتخزينه لتشغيل المنصة.',
             'يجوز لنا إزالة أي محتوى يخالف هذه الشروط.',
           ],
-        },
-        {
-          h: 'المساعد الذكي',
-          p: ['قد يخطئ المساعد الذكي. اعتبر إجاباته إرشاداً وليست نصيحة مهنية.'],
         },
         {
           h: 'التوفّر والمسؤولية',
