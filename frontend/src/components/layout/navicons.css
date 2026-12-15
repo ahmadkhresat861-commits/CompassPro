@@ -1,0 +1,145 @@
+/* Navbar icon set: sizing + one small hover motion per icon. */
+
+.cp-ico {
+  display: inline-block;
+  vertical-align: -3px;
+  flex: 0 0 auto;
+  overflow: visible;
+  margin-inline-end: 6px;
+}
+.cp-ico--search,
+.cp-ico--chevron,
+.cp-ico--menu,
+.cp-ico--globe,
+.cp-theme-ico .cp-ico {
+  margin-inline-end: 0;
+}
+.cp-dd-item .cp-ico {
+  margin-inline-end: 0;
+  vertical-align: middle;
+}
+
+/* The link itself provides the hover; icons move a touch. */
+.cp-ico path,
+.cp-ico circle,
+.cp-ico rect {
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.cp-ico {
+  transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a:hover > .cp-ico--home .cp-i-roof,
+  a:hover > .cp-ico--home .cp-i-door { transform: translateY(-1.5px); }
+  a:hover > .cp-ico--book { transform: rotate(-8deg); }
+  a:hover > .cp-ico--info { transform: scale(1.12); }
+  a:hover > .cp-ico--services .cp-i-knob { transform: translateY(-1.5px); }
+  a:hover > .cp-ico--video { transform: scale(1.12); }
+  a:hover > .cp-ico--headset { transform: rotate(-8deg); }
+  a:hover > .cp-ico--login .cp-i-arrow,
+  .cp-dd-item:hover .cp-ico--logout .cp-i-arrow { transform: translateX(2px); }
+  [dir='rtl'] a:hover > .cp-ico--login .cp-i-arrow,
+  [dir='rtl'] .cp-dd-item:hover .cp-ico--logout .cp-i-arrow { transform: translateX(-2px); }
+  a:hover > .cp-ico--userPlus,
+  button:hover > .cp-ico--userPlus { transform: scale(1.1); }
+
+  /* chart bars grow one after another */
+  a:hover > .cp-ico--chart .cp-i-bar,
+  .cp-dd-item:hover .cp-ico--chart .cp-i-bar {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: cp-bar-grow 420ms cubic-bezier(0.23, 1, 0.32, 1) both;
+    animation-delay: calc(var(--i) * 45ms);
+  }
+
+  .cp-search button:hover .cp-ico--search { transform: rotate(-14deg) scale(1.05); }
+  .cp-lang-btn:hover .cp-ico--globe { transform: rotate(180deg); transition-duration: 500ms; }
+  .cp-theme-btn:hover .cp-theme-ico { transform: rotate(18deg); }
+}
+@keyframes cp-bar-grow {
+  from { transform: scaleY(0.35); }
+  to { transform: scaleY(1); }
+}
+
+/* ---------- Chip buttons (theme + language) ---------- */
+.cp-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-inline-start: 5px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cp-chip);
+  color: var(--cp-nav-fg);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background-color 150ms ease, transform 120ms ease-out;
+}
+.cp-chip-btn:active { transform: scale(0.97); }
+.cp-theme-btn {
+  width: 44px;
+  padding: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-chip-btn:active { transform: none; }
+}
+
+/* ---------- Theme icon swap ---------- */
+.cp-theme-ico {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 20px;
+  transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.cp-theme-ico .cp-ico {
+  position: absolute;
+  inset: 0;
+  transition: transform 320ms cubic-bezier(0.23, 1, 0.32, 1), opacity 220ms ease;
+}
+/* dark mode -> show the sun (action: switch to light) */
+.cp-theme-ico[data-dark='true'] .cp-theme-moon { opacity: 0; transform: rotate(-90deg) scale(0.5); }
+.cp-theme-ico[data-dark='true'] .cp-theme-sun { opacity: 1; transform: none; }
+.cp-theme-ico[data-dark='false'] .cp-theme-sun { opacity: 0; transform: rotate(90deg) scale(0.5); }
+.cp-theme-ico[data-dark='false'] .cp-theme-moon { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .cp-theme-ico,
+  .cp-theme-ico .cp-ico { transition: opacity 100ms ease; }
+  .cp-theme-ico[data-dark] .cp-ico { transform: none !important; }
+}
+
+/* ---------- Profile chevron ---------- */
+.cp-profile-btn .cp-ico--chevron { transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+.cp-profile-btn[aria-expanded='true'] .cp-ico--chevron { transform: rotate(180deg); }
+@media (prefers-reduced-motion: reduce) {
+  .cp-profile-btn .cp-ico--chevron { transition: none; }
+}
+
+/* ---------- Hamburger -> X ---------- */
+.cp-ico--menu path {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1), opacity 160ms ease;
+}
+.cp-ico--menu[data-open='true'] .cp-menu-top { transform: translateY(6px) rotate(45deg); }
+.cp-ico--menu[data-open='true'] .cp-menu-mid { opacity: 0; }
+.cp-ico--menu[data-open='true'] .cp-menu-bot { transform: translateY(-6px) rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) {
+  .cp-ico--menu path { transition: opacity 100ms ease; }
+}
+
+/* Reduced motion: no hover movement on any nav icon. */
+@media (prefers-reduced-motion: reduce) {
+  .cp-ico,
+  .cp-ico path,
+  .cp-ico circle,
+  .cp-ico rect { transition: none; animation: none !important; transform: none !important; }
+  .cp-ico--menu[data-open='true'] .cp-menu-top { transform: translateY(6px) rotate(45deg) !important; }
+  .cp-ico--menu[data-open='true'] .cp-menu-bot { transform: translateY(-6px) rotate(-45deg) !important; }
+}

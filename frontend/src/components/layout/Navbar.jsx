@@ -4,6 +4,7 @@ import { supabase } from '../../supabase';
 import { useLang } from '../../context/LanguageContext';
 import Avatar from '../common/Avatar';
 import NotificationBell from './NotificationBell';
+import { NavIcon, MenuIcon, ThemeIcon } from './NavIcons';
 
 const Navbar = () => {
   const navigate = useNavigate();
@@ -263,11 +264,11 @@ const Navbar = () => {
       <button
         type="button"
         className="cp-hamburger"
-        aria-label="Menu"
+        aria-label={lang === 'ar' ? 'القائمة' : 'Menu'}
         aria-expanded={menuOpen}
         onClick={() => setMenuOpen((v) => !v)}
       >
-        <i className={menuOpen ? 'fas fa-times' : 'fas fa-bars'}></i>
+        <MenuIcon open={menuOpen} />
       </button>
 
       <div
@@ -304,44 +305,44 @@ const Navbar = () => {
               }
             }}
           >
-            <i className="fas fa-search"></i>
+            <NavIcon name="search" size={18} />
           </button>
         </form>
 
         <Link to="/home" className={navCls('/home')}>
-          <i className="fas fa-home"></i>{' '}
+          <NavIcon name="home" />{' '}
           {t.home}
         </Link>
 
         <Link to="/courses" className={navCls('/courses')}>
-          <i className="fas fa-book"></i>{' '}
+          <NavIcon name="book" />{' '}
           {t.courses}
         </Link>
 
         <Link to="/about" className={navCls('/about')}>
-          <i className="fas fa-info-circle"></i>{' '}
+          <NavIcon name="info" />{' '}
           {t.about}
         </Link>
 
         <Link to="/services" className={navCls('/services')}>
-          <i className="fas fa-concierge-bell"></i>{' '}
+          <NavIcon name="services" />{' '}
           {t.services}
         </Link>
 
         {user && (
           <Link to="/dashboard" className={navCls('/dashboard')}>
-            <i className="fas fa-chart-bar"></i>{' '}
+            <NavIcon name="chart" />{' '}
             {t.dashboard}
           </Link>
         )}
 
         <Link to="/sessions" className={navCls('/sessions')}>
-          <i className="fas fa-video"></i>{' '}
+          <NavIcon name="video" />{' '}
           {t.sessions}
         </Link>
 
         <Link to="/contact" className={navCls('/contact')}>
-          <i className="fas fa-headset"></i>{' '}
+          <NavIcon name="headset" />{' '}
           {t.contact}
         </Link>
 
@@ -360,7 +361,7 @@ const Navbar = () => {
                 email={user.email}
                 size={30}
               />
-              <i className="fas fa-chevron-down" style={{ fontSize: '0.7rem' }}></i>
+              <NavIcon name="chevron" size={14} />
             </button>
 
             {showProfile && (
@@ -370,18 +371,18 @@ const Navbar = () => {
                   <span>{user.email}</span>
                 </div>
                 <button type="button" className="cp-dd-item" onClick={() => navigate('/profile')}>
-                  <i className="fas fa-user"></i> {t.profile}
+                  <NavIcon name="user" size={16} /> {t.profile}
                 </button>
                 {(profile?.type === 'instructor' || profile?.type === 'admin') && (
                   <button type="button" className="cp-dd-item" onClick={() => navigate('/instructor')}>
-                    <i className="fas fa-chalkboard-teacher"></i> {lang === 'ar' ? 'لوحة المدرب' : 'Instructor Dashboard'}
+                    <NavIcon name="teach" size={16} /> {lang === 'ar' ? 'لوحة المدرب' : 'Instructor Dashboard'}
                   </button>
                 )}
                 <button type="button" className="cp-dd-item" onClick={() => navigate('/dashboard')}>
-                  <i className="fas fa-chart-bar"></i> {t.dashboard}
+                  <NavIcon name="chart" size={16} /> {t.dashboard}
                 </button>
                 <button type="button" className="cp-dd-item danger" onClick={handleLogout}>
-                  <i className="fas fa-sign-out-alt"></i> {lang === 'ar' ? 'تسجيل الخروج' : 'Logout'}
+                  <NavIcon name="logout" size={16} /> {lang === 'ar' ? 'تسجيل الخروج' : 'Logout'}
                 </button>
               </div>
             )}
@@ -391,7 +392,7 @@ const Navbar = () => {
         {!authLoading && !user && (
           <>
             <Link to="/login">
-              <i className="fas fa-sign-in-alt"></i>{' '}
+              <NavIcon name="login" />{' '}
               {lang === 'ar' ? 'تسجيل الدخول' : 'Login'}
             </Link>
 
@@ -408,7 +409,7 @@ const Navbar = () => {
                 fontSize: '0.85rem',
               }}
             >
-              <i className="fas fa-user-plus"></i>{' '}
+              <NavIcon name="userPlus" />{' '}
               {lang === 'ar' ? 'إنشاء حساب' : 'Sign Up'}
             </button>
           </>
@@ -416,42 +417,27 @@ const Navbar = () => {
 
         {/* زر الوضع الليلي */}
         <button
+          type="button"
+          className="cp-chip-btn cp-theme-btn"
           onClick={toggleDark}
-          style={{
-            background:
-              'var(--cp-chip)',
-            border: 'none',
-            color: 'var(--cp-nav-fg)',
-            padding: '6px 12px',
-            borderRadius: '20px',
-            cursor: 'pointer',
-            fontWeight: '600',
-            fontSize: '0.85rem',
-            marginLeft: '5px',
-          }}
+          aria-label={
+            darkMode
+              ? (lang === 'ar' ? 'التبديل إلى الوضع الفاتح' : 'Switch to light mode')
+              : (lang === 'ar' ? 'التبديل إلى الوضع الداكن' : 'Switch to dark mode')
+          }
         >
-          {darkMode ? '☀️' : '🌙'}
+          <ThemeIcon dark={darkMode} />
         </button>
 
         {/* زر اللغة */}
         <button
+          type="button"
+          className="cp-chip-btn cp-lang-btn"
           onClick={toggleLang}
-          style={{
-            background:
-              'var(--cp-chip)',
-            border: 'none',
-            color: 'var(--cp-nav-fg)',
-            padding: '6px 12px',
-            borderRadius: '20px',
-            cursor: 'pointer',
-            fontWeight: '600',
-            fontSize: '0.85rem',
-            marginLeft: '5px',
-          }}
+          lang={lang === 'en' ? 'ar' : 'en'}
         >
-          {lang === 'en'
-            ? '🌐 العربية'
-            : '🌐 English'}
+          <NavIcon name="globe" size={18} />
+          {lang === 'en' ? 'العربية' : 'English'}
         </button>
 
         {/* جرس الإشعارات (للمسجلين دخول فقط) */}
