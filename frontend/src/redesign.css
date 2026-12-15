@@ -718,8 +718,18 @@ nav div a i { display: none; }
 [data-theme='dark'] .cp-inst-box h2, [data-theme='dark'] .cp-inst-h2 { color: #ffffff; }
 
 /* Keep the floating navbar on one row between tablet and wide laptop sizes */
-@media (min-width: 1101px) and (max-width: 1360px) {
+@media (min-width: 1101px) and (max-width: 1560px) {
   nav .cp-nav-links { gap: 2px; }
-  nav .cp-nav-links a { padding: 9px 10px; font-size: 0.9rem; }
+  nav .cp-nav-links a { padding: 9px 9px; font-size: 0.9rem; }
   nav .cp-nav-links a i { margin-inline-end: 4px; }
+  nav .cp-nav-links .cp-ico { margin-inline-end: 4px; }
+  nav .cp-nav-links .cp-chip-btn { padding: 0 11px; gap: 6px; margin-inline-start: 2px; }
+  nav .cp-nav-links .cp-theme-btn { width: 40px; padding: 0; }
 }
+
+/* Tightest desktop range: drop the decorative link icons so the row stays single-line */
+@media (min-width: 1101px) and (max-width: 1279px) {
+  nav .cp-nav-links > a .cp-ico { display: none; }
+  nav .cp-nav-links a { padding: 9px 8px; font-size: 0.86rem; }
+}
+
