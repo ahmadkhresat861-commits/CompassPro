@@ -1,0 +1,7 @@
+# CompassPro
+
+> CompassPro is an Arabic and English online learning platform in Jordan, offering courses in React, JavaScript, Python, HTML and CSS.
+> CompassPro منصة تعليم إلكتروني في الأردن باللغتين العربية والإنجليزية، تقدّم دورات في React وJavaScript وPython وHTML وCSS.
+
+## Pages | الصفحات
+- [Home | الرئيسية](https://edu-compasspro-two.vercel.app/home): Overview of the platform | تعريف بالمنصة
