@@ -1241,7 +1241,7 @@ const Admin = () => {
                   style={{
                     flex: '1',
                     minWidth: '200px',
-                    background: ['#E6F0FB', '#FFF3D6', '#E3F5EC'][si % 3],
+                    background: ['#E6F0FB', 'var(--cp-warning-bg)', '#E3F5EC'][si % 3],
                     borderRadius: '24px',
                     padding: '25px',
                     textAlign: 'center',

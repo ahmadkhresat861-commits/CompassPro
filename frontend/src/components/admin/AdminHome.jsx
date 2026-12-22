@@ -129,7 +129,7 @@ const AdminHome = ({ settingsKey = 'home' }) => {
                 <span style={{ flex: 1, fontSize: 14, fontWeight: 600 }}>{byId(id)?.title || `(deleted course ${id})`}</span>
                 <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label="Move up" style={miniBtn}>↑</button>
                 <button type="button" onClick={() => move(i, 1)} disabled={i === s.popularIds.length - 1} aria-label="Move down" style={miniBtn}>↓</button>
-                <button type="button" onClick={() => togglePopular(id)} aria-label="Remove" style={{ ...miniBtn, color: '#b3261e' }}>✕</button>
+                <button type="button" onClick={() => togglePopular(id)} aria-label="Remove" style={{ ...miniBtn, color: 'var(--cp-danger)' }}>✕</button>
               </li>
             ))}
           </ol>
@@ -173,11 +173,11 @@ const AdminHome = ({ settingsKey = 'home' }) => {
           <label key={i.user_id} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '8px 4px', borderTop: '1px solid #E6F0FB', cursor: 'pointer', fontSize: 14 }}>
             <input type="checkbox" checked={!!i.approved} onChange={(e) => setApproved(i.user_id, e.target.checked)} />
             <span style={{ flex: 1 }}><strong>{i.display_name || '(no name)'}</strong>{i.headline && <span style={{ color: '#4A5D78' }}> — {i.headline}</span>}</span>
-            <span style={{ fontSize: 12, fontWeight: 800, color: i.approved ? '#0a7a43' : '#8a5a00' }}>{i.approved ? 'Public' : 'Hidden'}</span>
+            <span style={{ fontSize: 12, fontWeight: 800, color: i.approved ? 'var(--cp-success)' : 'var(--cp-warning)' }}>{i.approved ? 'Public' : 'Hidden'}</span>
             {i.approved && <a href={`/instructors/${i.user_id}`} target="_blank" rel="noopener noreferrer" style={{ color: NAVY, fontSize: 12, fontWeight: 700 }}>View ↗</a>}
           </label>
         ))}
-        {instMsg && <div role="status" style={{ color: instMsg.ok ? '#0a7a43' : '#b3261e', fontWeight: 600, fontSize: 14, marginTop: 10 }}>{instMsg.text}</div>}
+        {instMsg && <div role="status" style={{ color: instMsg.ok ? 'var(--cp-success)' : 'var(--cp-danger)', fontWeight: 600, fontSize: 14, marginTop: 10 }}>{instMsg.text}</div>}
       </div>
       )}
 
@@ -204,7 +204,7 @@ const AdminHome = ({ settingsKey = 'home' }) => {
           {saving ? 'Saving…' : 'Save changes'}
         </button>
         <a href={isLanding ? '/' : '/home'} target="_blank" rel="noopener noreferrer" style={{ color: NAVY, fontWeight: 700, fontSize: 14 }}>Preview page ↗</a>
-        {msg && <span role="status" style={{ color: msg.ok ? '#0a7a43' : '#b3261e', fontWeight: 600, fontSize: 14 }}>{msg.text}</span>}
+        {msg && <span role="status" style={{ color: msg.ok ? 'var(--cp-success)' : 'var(--cp-danger)', fontWeight: 600, fontSize: 14 }}>{msg.text}</span>}
       </div>
     </div>
   );

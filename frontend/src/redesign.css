@@ -24,6 +24,21 @@
   --cp-shadow-lg: 0 8px 32px rgba(0, 51, 102, 0.12);
   --cp-radius: 20px;
   --cp-radius-lg: 24px;
+  /* Status colours (single source; replaces scattered hex values) */
+  --cp-danger: #b3261e;
+  --cp-danger-bg: #fde7e7;
+  --cp-success: #0a7a43;
+  --cp-success-bg: #e8f6ee;
+  --cp-warning: #8a5a00;
+  --cp-warning-bg: #fff2d6;
+  --cp-focus: var(--cp-gold);
+  /* Spacing scale (4pt) */
+  --cp-space-1: 4px; --cp-space-2: 8px; --cp-space-3: 12px; --cp-space-4: 16px;
+  --cp-space-5: 24px; --cp-space-6: 32px; --cp-space-7: 48px; --cp-space-8: 64px;
+  /* Radius scale */
+  --cp-radius-sm: 8px; --cp-radius-md: 12px; --cp-radius-pill: 999px;
+  /* Shadow scale (existing --cp-shadow = md, --cp-shadow-lg = lg) */
+  --cp-shadow-sm: 0 2px 8px rgba(0, 51, 102, 0.08);
 }
 
 [data-theme='dark'] {

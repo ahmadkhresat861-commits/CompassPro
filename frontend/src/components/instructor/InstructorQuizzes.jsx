@@ -187,7 +187,7 @@ const InstructorQuizzes = ({ courses, students }) => {
     loadPanel(panel); load();
   };
 
-  const note = msg && <div role="status" style={{ color: msg.ok ? '#0a7a43' : '#b3261e', fontWeight: 600, fontSize: 14, margin: '10px 0' }}>{msg.text}</div>;
+  const note = msg && <div role="status" style={{ color: msg.ok ? 'var(--cp-success)' : 'var(--cp-danger)', fontWeight: 600, fontSize: 14, margin: '10px 0' }}>{msg.text}</div>;
 
   if (!courses.length) return <div style={card}>You have no assigned courses yet.</div>;
 
@@ -263,17 +263,17 @@ const InstructorQuizzes = ({ courses, students }) => {
                   </div>
                   <div style={{ marginTop: 6 }}>
                     <span style={chip('#E6F0FB', NAVY)}>{c.q} question(s)</span>
-                    <span style={chip('#FFF2D6', '#8a5a00')}>{c.a} attempt(s)</span>
-                    {c.g > 0 && <span style={chip('#FFF2D6', '#b35c00')}>{c.g} to grade</span>}
+                    <span style={chip('var(--cp-warning-bg)', 'var(--cp-warning)')}>{c.a} attempt(s)</span>
+                    {c.g > 0 && <span style={chip('var(--cp-warning-bg)', '#b35c00')}>{c.g} to grade</span>}
                     {q.has_password && <span style={chip('#F0E8FA', '#5b2d91')}>password</span>}
-                    {!q.published && <span style={chip('#FDE7E7', '#b3261e')}>draft</span>}
+                    {!q.published && <span style={chip('var(--cp-danger-bg)', 'var(--cp-danger)')}>draft</span>}
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   <button type="button" style={btn(true)} onClick={() => openPanel(q.id, 'questions')}>{open && panel.mode === 'questions' ? 'Hide questions' : 'Questions'}</button>
                   <button type="button" style={btn(false)} onClick={() => openPanel(q.id, 'results')}>{open && panel.mode === 'results' ? 'Hide results' : 'Results'}</button>
                   <button type="button" style={btn(false)} onClick={() => editQuiz(q)}>Edit</button>
-                  <button type="button" style={{ ...btn(false), color: '#b3261e' }} onClick={() => removeQuiz(q)}>Delete</button>
+                  <button type="button" style={{ ...btn(false), color: 'var(--cp-danger)' }} onClick={() => removeQuiz(q)}>Delete</button>
                 </div>
               </div>
 
@@ -285,13 +285,13 @@ const InstructorQuizzes = ({ courses, students }) => {
                       {qq.kind === 'written' && <div style={{ fontSize: 13, color: '#4A5D78', margin: '6px 0' }}>Graded manually by you.</div>}
                       <ul style={{ margin: '6px 0', paddingInlineStart: 20, fontSize: 14 }}>
                         {(qq.options || []).map((o, i) => (
-                          <li key={i} style={{ color: i === qq.correct_index ? '#0a7a43' : 'inherit', fontWeight: i === qq.correct_index ? 700 : 400 }}>
+                          <li key={i} style={{ color: i === qq.correct_index ? 'var(--cp-success)' : 'inherit', fontWeight: i === qq.correct_index ? 700 : 400 }}>
                             {o}{i === qq.correct_index ? ' ✓' : ''}
                           </li>
                         ))}
                       </ul>
                       <button type="button" style={btn(false)} onClick={() => editQuestion(qq)}>Edit</button>{' '}
-                      <button type="button" style={{ ...btn(false), color: '#b3261e' }} onClick={() => removeQuestion(qq)}>Delete</button>
+                      <button type="button" style={{ ...btn(false), color: 'var(--cp-danger)' }} onClick={() => removeQuestion(qq)}>Delete</button>
                     </div>
                   ))}
                   <form onSubmit={saveQuestion} style={{ border: '1px dashed #CBD7E8', borderRadius: 14, padding: 14, marginTop: 10 }}>
@@ -340,12 +340,12 @@ const InstructorQuizzes = ({ courses, students }) => {
                           <div>
                             <strong>{students[a.student_id] || a.student_id.slice(0, 8)}</strong>
                             <div style={{ fontSize: 12, color: '#4A5D78' }}>{fmt(a.submitted_at)}</div>
-                            {a.focus_lost > 0 && <div style={{ fontSize: 12, color: '#b3261e', fontWeight: 700 }}>⚠ Left the page {a.focus_lost} time(s)</div>}
+                            {a.focus_lost > 0 && <div style={{ fontSize: 12, color: 'var(--cp-danger)', fontWeight: 700 }}>⚠ Left the page {a.focus_lost} time(s)</div>}
                           </div>
                           <div>
                             {a.needs_grading
-                              ? <span style={chip('#FFF2D6', '#b35c00')}>waiting for your grading</span>
-                              : <span style={chip(a.passed ? '#E8F6EE' : '#FDE7E7', a.passed ? '#0a7a43' : '#b3261e')}>{a.score}% · {a.passed ? 'passed' : 'not passed'}</span>}
+                              ? <span style={chip('var(--cp-warning-bg)', '#b35c00')}>waiting for your grading</span>
+                              : <span style={chip(a.passed ? 'var(--cp-success-bg)' : 'var(--cp-danger-bg)', a.passed ? 'var(--cp-success)' : 'var(--cp-danger)')}>{a.score}% · {a.passed ? 'passed' : 'not passed'}</span>}
                             <button type="button" style={btn(false)} onClick={() => resetAttempt(a)}>Reset</button>
                           </div>
                         </div>

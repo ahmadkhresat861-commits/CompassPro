@@ -166,7 +166,7 @@ const About = () => {
           <div
             key={i}
             style={{
-              background: darkMode ? dm.card : ['#E6F0FB', '#FFF3D6', '#E3F5EC'][i % 3],
+              background: darkMode ? dm.card : ['#E6F0FB', 'var(--cp-warning-bg)', '#E3F5EC'][i % 3],
               borderRadius: '20px',
               padding: '28px',
               boxShadow: darkMode ? dm.shadow : 'none',

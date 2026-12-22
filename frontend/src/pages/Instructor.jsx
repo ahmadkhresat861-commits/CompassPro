@@ -207,7 +207,7 @@ const Instructor = () => {
 
   const tabs = [['overview', 'Overview'], ['courses', 'My Courses'], ['lessons', 'Lessons'], ['assignments', 'Assignments'], ['quizzes', 'Quizzes'], ['sessions', 'Live Sessions'], ['students', 'Students'], ['profile', 'My Profile']];
   const chapters = [...new Set(lessons.map((l) => l.chapter).filter(Boolean))];
-  const note = (m) => m && <span role="status" style={{ color: m.ok ? '#0a7a43' : '#b3261e', fontWeight: 600, fontSize: 14 }}>{m.text}</span>;
+  const note = (m) => m && <span role="status" style={{ color: m.ok ? 'var(--cp-success)' : 'var(--cp-danger)', fontWeight: 600, fontSize: 14 }}>{m.text}</span>;
 
   return (
     <div style={{ minHeight: '100vh', background: '#F3F7FC', padding: '24px 16px 60px' }}>
@@ -227,13 +227,13 @@ const Instructor = () => {
           ))}
         </div>
 
-        {error && <div style={{ ...card, color: '#b3261e' }}>Could not load your courses: {error}. Make sure backend/sql/instructor/instructor_role.sql was run.</div>}
+        {error && <div style={{ ...card, color: 'var(--cp-danger)' }}>Could not load your courses: {error}. Make sure backend/sql/instructor/instructor_role.sql was run.</div>}
 
         {tab === 'overview' && (
           <>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 16, marginBottom: 20 }}>
               <Kpi label="My courses" value={courses.length} bg="#E6F0FB" />
-              <Kpi label="Students" value={totalStudents} bg="#FFF3D6" />
+              <Kpi label="Students" value={totalStudents} bg="var(--cp-warning-bg)" />
               <Kpi label="Average rating" value={overallRating} bg="#E3F5EC" />
               <Kpi label="Completion rate" value={`${completionRate}%`} bg="#E6F0FB" />
             </div>
@@ -371,7 +371,7 @@ const Instructor = () => {
                       <strong style={{ flex: 1, minWidth: 160 }}>{l.title}{l.chapter && <span style={{ display: 'block', fontWeight: 600, fontSize: 12, color: '#4A5D78' }}>{l.chapter}</span>}</strong>
                       {l.pdf_url && <a href="#" onClick={(e) => { e.preventDefault(); openLessonFile(l.pdf_url); }} style={{ color: NAVY, fontSize: 13 }}>PDF</a>}
                       <button type="button" style={btn(false)} onClick={() => editLesson(l)}>Edit</button>
-                      <button type="button" style={{ ...btn(false), color: '#b3261e' }} onClick={() => deleteLesson(l.id)}>Delete</button>
+                      <button type="button" style={{ ...btn(false), color: 'var(--cp-danger)' }} onClick={() => deleteLesson(l.id)}>Delete</button>
                     </div>
                   ))}
                 </div>

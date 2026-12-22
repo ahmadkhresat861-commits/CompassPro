@@ -138,7 +138,7 @@ const InstructorStudents = ({ courses, students }) => {
           <input type="checkbox" checked={required} onChange={(e) => toggleRequired(e.target.checked)} />
           Require my approval before a student gets the certificate
         </label>
-        {certMsg && <div role="status" style={{ color: certMsg.ok ? '#0a7a43' : '#b3261e', fontWeight: 600, fontSize: 14, marginTop: 8 }}>{certMsg.text}</div>}
+        {certMsg && <div role="status" style={{ color: certMsg.ok ? 'var(--cp-success)' : 'var(--cp-danger)', fontWeight: 600, fontSize: 14, marginTop: 8 }}>{certMsg.text}</div>}
       </div>
 
       <div style={card}>
@@ -146,7 +146,7 @@ const InstructorStudents = ({ courses, students }) => {
           <h2 style={{ color: NAVY, margin: 0, fontSize: '1.2rem' }}>Student progress</h2>
           <button type="button" style={btn} onClick={exportCsv} disabled={!rows.length}>Export CSV</button>
         </div>
-        {err && <div style={{ color: '#b3261e', fontWeight: 600 }}>{err}</div>}
+        {err && <div style={{ color: 'var(--cp-danger)', fontWeight: 600 }}>{err}</div>}
         {loading && <p style={{ color: '#4A5D78' }}>Loading…</p>}
         {!loading && !rows.length && !err && <p style={{ color: '#4A5D78', margin: 0 }}>No students enrolled yet.</p>}
         {!!rows.length && (
@@ -160,25 +160,25 @@ const InstructorStudents = ({ courses, students }) => {
                 {rows.map((r) => (
                   <React.Fragment key={r.id}>
                     <tr>
-                      <td style={td}><strong>{nameOf(r.id)}</strong>{r.completed && <span style={{ marginInlineStart: 6, color: '#0a7a43', fontSize: 12, fontWeight: 800 }}>✓ completed</span>}</td>
+                      <td style={td}><strong>{nameOf(r.id)}</strong>{r.completed && <span style={{ marginInlineStart: 6, color: 'var(--cp-success)', fontSize: 12, fontWeight: 800 }}>✓ completed</span>}</td>
                       <td style={{ ...td, minWidth: 140 }}>
                         <div style={{ background: '#E6F0FB', borderRadius: 999, height: 8, overflow: 'hidden' }}><div style={{ width: `${r.progress}%`, height: '100%', background: GOLD }} /></div>
                         <span style={{ fontSize: 12, color: '#4A5D78' }}>{r.progress}%</span>
                       </td>
                       <td style={td}>{r.lessons}/{totals.lessons}</td>
                       <td style={td}>{r.submitted}/{totals.assignments}{r.graded > 0 && <span style={{ color: '#4A5D78', fontSize: 12 }}> ({r.graded} graded)</span>}</td>
-                      <td style={td}>{r.passed}/{totals.quizzes}{r.pendingQuiz > 0 && <span style={{ color: '#8a5a00', fontSize: 12 }}> ({r.pendingQuiz} to grade)</span>}</td>
+                      <td style={td}>{r.passed}/{totals.quizzes}{r.pendingQuiz > 0 && <span style={{ color: 'var(--cp-warning)', fontSize: 12 }}> ({r.pendingQuiz} to grade)</span>}</td>
                       <td style={td}>{fmtDate(r.last)}</td>
                       <td style={{ ...td, whiteSpace: 'nowrap' }}>
                         {!r.completed ? <span style={{ color: '#4A5D78', fontSize: 12 }}>—</span>
                           : !required ? <span style={{ color: '#4A5D78', fontSize: 12 }}>automatic</span>
                           : (
                             <>
-                              {approvals[r.eid]?.approved === true && <span style={{ color: '#0a7a43', fontWeight: 800, fontSize: 12 }}>✓ approved </span>}
-                              {approvals[r.eid]?.approved === false && <span style={{ color: '#b3261e', fontWeight: 800, fontSize: 12 }} title={approvals[r.eid].note || ''}>✗ not approved </span>}
-                              {!approvals[r.eid] && <span style={{ color: '#8a5a00', fontWeight: 800, fontSize: 12 }}>⏳ waiting </span>}
+                              {approvals[r.eid]?.approved === true && <span style={{ color: 'var(--cp-success)', fontWeight: 800, fontSize: 12 }}>✓ approved </span>}
+                              {approvals[r.eid]?.approved === false && <span style={{ color: 'var(--cp-danger)', fontWeight: 800, fontSize: 12 }} title={approvals[r.eid].note || ''}>✗ not approved </span>}
+                              {!approvals[r.eid] && <span style={{ color: 'var(--cp-warning)', fontWeight: 800, fontSize: 12 }}>⏳ waiting </span>}
                               {approvals[r.eid]?.approved !== true && <button type="button" style={{ ...btn, padding: '3px 10px', fontSize: 12 }} onClick={() => decide(r, true)}>Approve</button>}
-                              {approvals[r.eid]?.approved !== false && <button type="button" style={{ ...btn, padding: '3px 10px', fontSize: 12, marginInlineStart: 4, color: '#b3261e' }} onClick={() => decide(r, false)}>Reject</button>}
+                              {approvals[r.eid]?.approved !== false && <button type="button" style={{ ...btn, padding: '3px 10px', fontSize: 12, marginInlineStart: 4, color: 'var(--cp-danger)' }} onClick={() => decide(r, false)}>Reject</button>}
                             </>
                           )}
                       </td>
@@ -190,7 +190,7 @@ const InstructorStudents = ({ courses, students }) => {
                         {!detail.assignments.length && <div style={{ color: '#4A5D78', fontSize: 13 }}>No assignments in this course.</div>}
                         {detail.assignments.map((a) => {
                           const s = r.subs.find((x) => x.assignment_id === a.id);
-                          return <div key={a.id} style={{ fontSize: 13, padding: '3px 0' }}>{a.title} — {s ? (s.score != null ? `${s.score}/${a.max_score}` : 'submitted, not graded') : <span style={{ color: '#b3261e' }}>not submitted</span>}</div>;
+                          return <div key={a.id} style={{ fontSize: 13, padding: '3px 0' }}>{a.title} — {s ? (s.score != null ? `${s.score}/${a.max_score}` : 'submitted, not graded') : <span style={{ color: 'var(--cp-danger)' }}>not submitted</span>}</div>;
                         })}
                         <div style={{ fontWeight: 800, color: NAVY, margin: '12px 0 6px' }}>Quizzes</div>
                         {!detail.quizzes.length && <div style={{ color: '#4A5D78', fontSize: 13 }}>No quizzes in this course.</div>}
@@ -198,7 +198,7 @@ const InstructorStudents = ({ courses, students }) => {
                           const list = r.attempts.filter((x) => x.quiz_id === q.id);
                           const graded = list.filter((x) => x.score != null);
                           const best = graded.length ? Math.max(...graded.map((x) => Number(x.score))) : null;
-                          return <div key={q.id} style={{ fontSize: 13, padding: '3px 0' }}>{q.title} — {list.length ? `${list.length} attempt(s), best ${best != null ? `${Math.round(best)}%` : 'awaiting grading'}${list.some((x) => x.passed) ? ' · passed' : ''}` : <span style={{ color: '#b3261e' }}>not attempted</span>}</div>;
+                          return <div key={q.id} style={{ fontSize: 13, padding: '3px 0' }}>{q.title} — {list.length ? `${list.length} attempt(s), best ${best != null ? `${Math.round(best)}%` : 'awaiting grading'}${list.some((x) => x.passed) ? ' · passed' : ''}` : <span style={{ color: 'var(--cp-danger)' }}>not attempted</span>}</div>;
                         })}
                       </td></tr>
                     )}

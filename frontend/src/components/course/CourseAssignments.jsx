@@ -132,10 +132,10 @@ const CourseAssignments = ({ courseId, userId, dm, onStats }) => {
             {s && (
               <div style={{ background: 'rgba(0,51,102,0.05)', borderRadius: 12, padding: 12, margin: '10px 0' }}>
                 <span style={chip('#E6F0FB', '#003366')}>{x.submitted} · {fmt(s.submitted_at)}</span>
-                {late && <span style={chip('#FDE7E7', '#b3261e')}>{x.late}</span>}
+                {late && <span style={chip('var(--cp-danger-bg)', 'var(--cp-danger)')}>{x.late}</span>}
                 {locked
-                  ? <span style={chip('#E8F6EE', '#0a7a43')}>{x.graded}: {s.score}/{a.max_score}</span>
-                  : <span style={chip('#FFF2D6', '#8a5a00')}>{x.notGraded}</span>}
+                  ? <span style={chip('var(--cp-success-bg)', 'var(--cp-success)')}>{x.graded}: {s.score}/{a.max_score}</span>
+                  : <span style={chip('var(--cp-warning-bg)', 'var(--cp-warning)')}>{x.notGraded}</span>}
                 <div style={{ marginTop: 8 }}>
                   <button type="button" onClick={() => open(s)} style={{ background: 'none', border: 'none', color: dm.heading, fontWeight: 700, cursor: 'pointer', padding: 0, textDecoration: 'underline' }}>
                     {x.open}{s.file_name ? `: ${s.file_name}` : ''}
@@ -161,7 +161,7 @@ const CourseAssignments = ({ courseId, userId, dm, onStats }) => {
                     style={{ background: '#F0A500', color: '#003366', border: 'none', borderRadius: 999, padding: '9px 22px', fontWeight: 800, cursor: 'pointer' }}>
                     {busy === a.id ? x.uploading : (s ? x.resubmit : x.submit)}
                   </button>
-                  {msg[a.id] && <span role="status" style={{ color: msg[a.id].ok ? '#0a7a43' : '#b3261e', fontWeight: 600, fontSize: 14 }}>{msg[a.id].text}</span>}
+                  {msg[a.id] && <span role="status" style={{ color: msg[a.id].ok ? 'var(--cp-success)' : 'var(--cp-danger)', fontWeight: 600, fontSize: 14 }}>{msg[a.id].text}</span>}
                 </div>
               </div>
             )}

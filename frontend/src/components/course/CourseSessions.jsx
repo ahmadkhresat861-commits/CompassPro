@@ -51,12 +51,12 @@ const CourseSessions = ({ courseId, dm }) => {
         const live = new Date(s.starts_at).getTime() <= now;
         const soon = !live && new Date(s.starts_at).getTime() - now <= 15 * 60000;
         return (
-          <div key={s.id} style={{ border: '1px solid rgba(0,51,102,0.12)', borderTop: `3px solid ${live ? '#b3261e' : '#F0A500'}`, borderRadius: 14, padding: 16, marginBottom: 14 }}>
+          <div key={s.id} style={{ border: '1px solid rgba(0,51,102,0.12)', borderTop: `3px solid ${live ? 'var(--cp-danger)' : '#F0A500'}`, borderRadius: 14, padding: 16, marginBottom: 14 }}>
             <strong style={{ color: dm.heading, fontSize: '1.05rem' }}>{s.title}</strong>
             <div style={{ fontSize: 13, color: dm.subtext, marginTop: 4 }}>{when(s)} · {s.duration_min || 60} {x.min}</div>
             <div style={{ margin: '8px 0' }}>
-              {live ? <span style={chip('#FDE7E7', '#b3261e')}>{x.liveNow}</span>
-                : soon ? <span style={chip('#FFF2D6', '#8a5a00')}>{x.soon} · {eta(s)}</span>
+              {live ? <span style={chip('var(--cp-danger-bg)', 'var(--cp-danger)')}>{x.liveNow}</span>
+                : soon ? <span style={chip('var(--cp-warning-bg)', 'var(--cp-warning)')}>{x.soon} · {eta(s)}</span>
                   : <span style={chip('#E6F0FB', '#003366')}>{x.startsIn} {eta(s)}</span>}
             </div>
             {s.description && <p style={{ whiteSpace: 'pre-line', lineHeight: 1.7, margin: '8px 0' }}>{s.description}</p>}

@@ -147,7 +147,7 @@ const InstructorAssignments = ({ courses, students }) => {
     load();
   };
 
-  const note = msg && <div role="status" style={{ color: msg.ok ? '#0a7a43' : '#b3261e', fontWeight: 600, fontSize: 14, margin: '10px 0' }}>{msg.text}</div>;
+  const note = msg && <div role="status" style={{ color: msg.ok ? 'var(--cp-success)' : 'var(--cp-danger)', fontWeight: 600, fontSize: 14, margin: '10px 0' }}>{msg.text}</div>;
 
   if (!courses.length) return <div style={card}>You have no assigned courses yet.</div>;
 
@@ -181,7 +181,7 @@ const InstructorAssignments = ({ courses, students }) => {
         {editing && (filesBy[editing] || []).length > 0 && (
           <ul style={{ margin: '10px 0 0', paddingInlineStart: 18, fontSize: 13 }}>
             {filesBy[editing].map((f) => (
-              <li key={f.id}><button type="button" onClick={() => openAttachment(f)} style={{ background: 'none', border: 'none', color: NAVY, cursor: 'pointer', textDecoration: 'underline', padding: 0 }}>{f.file_name}</button> <button type="button" onClick={() => removeAttachment(f)} style={{ background: 'none', border: 'none', color: '#b3261e', cursor: 'pointer', fontWeight: 700 }}>Remove</button></li>
+              <li key={f.id}><button type="button" onClick={() => openAttachment(f)} style={{ background: 'none', border: 'none', color: NAVY, cursor: 'pointer', textDecoration: 'underline', padding: 0 }}>{f.file_name}</button> <button type="button" onClick={() => removeAttachment(f)} style={{ background: 'none', border: 'none', color: 'var(--cp-danger)', cursor: 'pointer', fontWeight: 700 }}>Remove</button></li>
             ))}
           </ul>
         )}
@@ -213,15 +213,15 @@ const InstructorAssignments = ({ courses, students }) => {
                   </div>
                   <div style={{ marginTop: 6 }}>
                     <span style={chip('#E6F0FB', NAVY)}>{list.length} submitted</span>
-                    {pending > 0 && <span style={chip('#FFF2D6', '#8a5a00')}>{pending} to grade</span>}
-                    {a.allow_video && <span style={chip('#E8F6EE', '#0a7a43')}>video allowed</span>}
+                    {pending > 0 && <span style={chip('var(--cp-warning-bg)', 'var(--cp-warning)')}>{pending} to grade</span>}
+                    {a.allow_video && <span style={chip('var(--cp-success-bg)', 'var(--cp-success)')}>video allowed</span>}
                     {(filesBy[a.id] || []).length > 0 && <span style={chip('#F0E8FA', '#5b2d91')}>{filesBy[a.id].length} file(s) attached</span>}
                   </div>
                 </div>
                 <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
                   <button type="button" style={btn(true)} onClick={() => setOpenId(open ? null : a.id)}>{open ? 'Hide submissions' : 'Submissions'}</button>
                   <button type="button" style={btn(false)} onClick={() => edit(a)}>Edit</button>
-                  <button type="button" style={{ ...btn(false), color: '#b3261e' }} onClick={() => remove(a)}>Delete</button>
+                  <button type="button" style={{ ...btn(false), color: 'var(--cp-danger)' }} onClick={() => remove(a)}>Delete</button>
                 </div>
               </div>
               {open && (
@@ -236,8 +236,8 @@ const InstructorAssignments = ({ courses, students }) => {
                           <div>
                             <strong>{students[s.student_id] || s.student_id.slice(0, 8)}</strong>
                             <div style={{ fontSize: 12, color: '#4A5D78' }}>
-                              {fmt(s.submitted_at)} {late && <span style={chip('#FDE7E7', '#b3261e')}>late</span>}
-                              {s.graded_at && <span style={chip('#E8F6EE', '#0a7a43')}>graded {s.score}/{a.max_score}</span>}
+                              {fmt(s.submitted_at)} {late && <span style={chip('var(--cp-danger-bg)', 'var(--cp-danger)')}>late</span>}
+                              {s.graded_at && <span style={chip('var(--cp-success-bg)', 'var(--cp-success)')}>graded {s.score}/{a.max_score}</span>}
                             </div>
                           </div>
                           <button type="button" style={btn(false)} onClick={() => download(s)}>

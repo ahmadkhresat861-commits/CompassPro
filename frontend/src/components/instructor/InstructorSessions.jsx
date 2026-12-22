@@ -110,7 +110,7 @@ const InstructorSessions = ({ courses, instructorName }) => {
     load();
   };
 
-  const note = msg && <div role="status" style={{ color: msg.ok ? '#0a7a43' : '#b3261e', fontWeight: 600, fontSize: 14, margin: '10px 0' }}>{msg.text}</div>;
+  const note = msg && <div role="status" style={{ color: msg.ok ? 'var(--cp-success)' : 'var(--cp-danger)', fontWeight: 600, fontSize: 14, margin: '10px 0' }}>{msg.text}</div>;
   if (!courses.length) return <div style={card}>You have no assigned courses yet.</div>;
 
   const now = new Date().getTime();
@@ -124,14 +124,14 @@ const InstructorSessions = ({ courses, instructorName }) => {
           <strong style={{ color: NAVY, fontSize: 16 }}>{s.title}</strong>
           <div style={{ fontSize: 12, color: '#4A5D78', marginTop: 4 }}>{fmt(s.starts_at)} · {s.duration_min || 60} min</div>
           <div style={{ marginTop: 6 }}>
-            {!isPast && new Date(s.starts_at).getTime() <= now && <span style={chip('#FDE7E7', '#b3261e')}>live now</span>}
-            {s.recording_url && <span style={chip('#E8F6EE', '#0a7a43')}>recording</span>}
+            {!isPast && new Date(s.starts_at).getTime() <= now && <span style={chip('var(--cp-danger-bg)', 'var(--cp-danger)')}>live now</span>}
+            {s.recording_url && <span style={chip('var(--cp-success-bg)', 'var(--cp-success)')}>recording</span>}
           </div>
         </div>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           {safeUrl(s.zoom_link) && <a href={safeUrl(s.zoom_link)} target="_blank" rel="noopener noreferrer" style={{ ...btn(true), textDecoration: 'none', display: 'inline-block' }}>{isPast ? 'Open link' : 'Start / open meeting'}</a>}
           <button type="button" style={btn(false)} onClick={() => edit(s)}>Edit</button>
-          <button type="button" style={{ ...btn(false), color: '#b3261e' }} onClick={() => remove(s)}>Delete</button>
+          <button type="button" style={{ ...btn(false), color: 'var(--cp-danger)' }} onClick={() => remove(s)}>Delete</button>
         </div>
       </div>
       {isPast && (

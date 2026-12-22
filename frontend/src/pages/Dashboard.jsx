@@ -418,7 +418,7 @@ const Dashboard = () => {
               style={{
                 flex: '1',
                 minWidth: '200px',
-                background: darkMode ? card : ['#E6F0FB','#FFF3D6','#E3F5EC','#E6F0FB'][i % 4],
+                background: darkMode ? card : ['#E6F0FB','var(--cp-warning-bg)','#E3F5EC','#E6F0FB'][i % 4],
                 borderRadius: '24px',
                 padding: '25px',
                 boxShadow:
@@ -715,14 +715,14 @@ const Dashboard = () => {
                       }
                       if (cs === 'rejected') {
                         return (
-                          <p style={{ marginTop: '12px', color: '#b3261e', fontSize: '0.85rem', fontWeight: 600 }}>
+                          <p style={{ marginTop: '12px', color: 'var(--cp-danger)', fontSize: '0.85rem', fontWeight: 600 }}>
                             <i className="fas fa-circle-exclamation"></i> Your instructor has not approved the certificate yet.
                             {certStatus[enrollment.id]?.note && <><br /><span style={{ fontWeight: 400 }}>Note: {certStatus[enrollment.id].note}</span></>}
                           </p>
                         );
                       }
                       return (
-                        <p style={{ marginTop: '12px', color: '#8a5a00', fontSize: '0.85rem', fontWeight: 600 }}>
+                        <p style={{ marginTop: '12px', color: 'var(--cp-warning)', fontSize: '0.85rem', fontWeight: 600 }}>
                           <i className="fas fa-hourglass-half"></i> Completed — waiting for your instructor to approve the certificate.
                         </p>
                       );

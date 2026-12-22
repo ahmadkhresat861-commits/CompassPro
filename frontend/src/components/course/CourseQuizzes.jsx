@@ -191,7 +191,7 @@ const CourseQuizzes = ({ courseId, userId, dm, onStats }) => {
       <h2 style={{ color: dm.heading, margin: '0 0 14px', fontSize: '1.3rem' }}><i className="fas fa-question-circle" /> {x.title}</h2>
       {!quizzes.length && <p style={{ color: dm.subtext, margin: 0 }}>{x.none}</p>}
       {quizzes.length > 0 && <p style={{ color: dm.subtext, margin: '0 0 14px', fontSize: 13 }}>{x.counts(quizzes.filter((q) => attempts[q.id]?.passed).length, quizzes.length)}</p>}
-      {msg && !active && <p role="status" style={{ color: msg.ok ? '#0a7a43' : '#b3261e', fontWeight: 600 }}>{msg.text}</p>}
+      {msg && !active && <p role="status" style={{ color: msg.ok ? 'var(--cp-success)' : 'var(--cp-danger)', fontWeight: 600 }}>{msg.text}</p>}
 
       {quizzes.map((q) => {
         const at = attempts[q.id];
@@ -211,10 +211,10 @@ const CourseQuizzes = ({ courseId, userId, dm, onStats }) => {
                 <>
                   {at.best != null && <span style={chip('#E6F0FB', '#003366')}>{x.best}: {at.best}%</span>}
                   {at.passed
-                    ? <span style={chip('#E8F6EE', '#0a7a43')}>{x.passed}</span>
+                    ? <span style={chip('var(--cp-success-bg)', 'var(--cp-success)')}>{x.passed}</span>
                     : at.pending
-                      ? <span style={chip('#FFF2D6', '#b35c00')}>{x.waitingShort}</span>
-                      : <span style={chip('#FFF2D6', '#8a5a00')}>{x.notPassed}</span>}
+                      ? <span style={chip('var(--cp-warning-bg)', '#b35c00')}>{x.waitingShort}</span>
+                      : <span style={chip('var(--cp-warning-bg)', 'var(--cp-warning)')}>{x.notPassed}</span>}
                 </>
               )}
               {at?.feedback && <p style={{ margin: '8px 0 0', fontSize: 14 }}><strong>{x.instructorNotes}:</strong> {at.feedback}</p>}
@@ -234,7 +234,7 @@ const CourseQuizzes = ({ courseId, userId, dm, onStats }) => {
                 <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
                   <button type="submit" style={btnStyle} disabled={busy || !pwAsk.value.trim()}>{busy ? x.loading : x.pwGo}</button>
                   <button type="button" style={ghost} onClick={() => { setPwAsk(null); setMsg(null); }}>{x.cancel}</button>
-                  {msg && <span role="status" style={{ color: '#b3261e', fontWeight: 600, fontSize: 14 }}>{msg.text}</span>}
+                  {msg && <span role="status" style={{ color: 'var(--cp-danger)', fontWeight: 600, fontSize: 14 }}>{msg.text}</span>}
                 </div>
               </form>
             )}
@@ -249,7 +249,7 @@ const CourseQuizzes = ({ courseId, userId, dm, onStats }) => {
                 onDragStart={q.anti_cheat ? block : undefined}
               >
                 {remaining !== null && (
-                  <div role="timer" aria-live="off" style={{ position: 'sticky', top: 8, zIndex: 5, display: 'inline-block', background: remaining <= 60 ? '#b3261e' : '#003366', color: '#fff', borderRadius: 999, padding: '6px 16px', fontWeight: 800, marginBottom: 10, boxShadow: '0 4px 12px rgba(0,0,0,0.25)' }}>
+                  <div role="timer" aria-live="off" style={{ position: 'sticky', top: 8, zIndex: 5, display: 'inline-block', background: remaining <= 60 ? 'var(--cp-danger)' : '#003366', color: '#fff', borderRadius: 999, padding: '6px 16px', fontWeight: 800, marginBottom: 10, boxShadow: '0 4px 12px rgba(0,0,0,0.25)' }}>
                     <i className="fas fa-clock" /> {x.timeLeft}: {clock(remaining)}
                     <div style={{ fontWeight: 500, fontSize: 11, opacity: 0.85 }}>{x.timerNote}</div>
                   </div>
@@ -257,7 +257,7 @@ const CourseQuizzes = ({ courseId, userId, dm, onStats }) => {
                 {q.anti_cheat && (
                   <div role="note" style={{ background: 'rgba(240,165,0,0.15)', borderRadius: 10, padding: '8px 12px', fontSize: 13, marginBottom: 12 }}>
                     <strong><i className="fas fa-shield-alt" /> {x.cheatTitle}:</strong> {x.cheatInfo}
-                    {leftCount > 0 && <div style={{ color: '#b3261e', fontWeight: 700, marginTop: 4 }}>⚠ {x.leftWarn(leftCount)}</div>}
+                    {leftCount > 0 && <div style={{ color: 'var(--cp-danger)', fontWeight: 700, marginTop: 4 }}>⚠ {x.leftWarn(leftCount)}</div>}
                   </div>
                 )}
                 {active.questions.map((qq, n) => (
@@ -285,7 +285,7 @@ const CourseQuizzes = ({ courseId, userId, dm, onStats }) => {
                 <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
                   <button type="button" style={btnStyle} disabled={busy} onClick={() => submit(false)}>{busy ? x.loading : x.submit}</button>
                   <button type="button" style={ghost} onClick={() => { setActive(null); setMsg(null); }}>{x.cancel}</button>
-                  {msg && <span role="status" style={{ color: msg.ok ? '#0a7a43' : '#b3261e', fontWeight: 600, fontSize: 14 }}>{msg.text}</span>}
+                  {msg && <span role="status" style={{ color: msg.ok ? 'var(--cp-success)' : 'var(--cp-danger)', fontWeight: 600, fontSize: 14 }}>{msg.text}</span>}
                 </div>
               </div>
             )}
@@ -293,14 +293,14 @@ const CourseQuizzes = ({ courseId, userId, dm, onStats }) => {
             {isActive && active.result && (
               <div style={{ marginTop: 12, background: 'rgba(0,51,102,0.05)', borderRadius: 12, padding: 14 }}>
                 {active.result.expired ? (
-                  <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#b3261e' }}>{x.expired}</div>
+                  <div style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--cp-danger)' }}>{x.expired}</div>
                 ) : active.result.needs_grading ? (
                   <>
                     <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#b35c00' }}>{x.submittedWritten}</div>
                     <div style={{ fontSize: 14, marginTop: 4 }}>{x.mcqPoints}: {active.result.auto_points}/{active.result.max_points}</div>
                   </>
                 ) : (
-                  <div style={{ fontSize: '1.2rem', fontWeight: 800, color: active.result.passed ? '#0a7a43' : '#b3261e' }}>
+                  <div style={{ fontSize: '1.2rem', fontWeight: 800, color: active.result.passed ? 'var(--cp-success)' : 'var(--cp-danger)' }}>
                     {x.result}: {active.result.score}% · {active.result.passed ? x.passed : x.notPassed}
                   </div>
                 )}
@@ -311,10 +311,10 @@ const CourseQuizzes = ({ courseId, userId, dm, onStats }) => {
                   return (
                     <div key={r.question_id} style={{ marginTop: 10, fontSize: 14 }}>
                       <strong>{qq.prompt}</strong>
-                      <div style={{ color: r.is_correct ? '#0a7a43' : '#b3261e' }}>
+                      <div style={{ color: r.is_correct ? 'var(--cp-success)' : 'var(--cp-danger)' }}>
                         {r.is_correct ? '✓' : '✗'} {x.yourAnswer}: {r.chosen != null ? qq.options[r.chosen] : '—'}
                       </div>
-                      {!r.is_correct && r.correct_index != null && <div style={{ color: '#0a7a43' }}>{x.right}: {qq.options[r.correct_index]}</div>}
+                      {!r.is_correct && r.correct_index != null && <div style={{ color: 'var(--cp-success)' }}>{x.right}: {qq.options[r.correct_index]}</div>}
                     </div>
                   );
                 })}
