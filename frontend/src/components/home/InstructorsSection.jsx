@@ -40,7 +40,7 @@ const InstructorsSection = () => {
       </div>
       <div className="cp-grid-4">
         {list.map((i) => (
-          <article key={i.user_id} className="cp-inst-card" role="link" tabIndex={0}
+          <div key={i.user_id} className="cp-inst-card" role="link" tabIndex={0}
             onClick={() => go(i.user_id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(i.user_id); } }}>
             {i.avatar_url
               ? <img src={i.avatar_url} alt={i.display_name} className="cp-inst-avatar" />
@@ -50,7 +50,7 @@ const InstructorsSection = () => {
             <span className="cp-inst-count">
               <i className="fas fa-book" aria-hidden="true" /> {i.courses} {isAr ? 'كورس' : (i.courses === 1 ? 'course' : 'courses')}
             </span>
-          </article>
+          </div>
         ))}
       </div>
     </section>
